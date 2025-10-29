@@ -1,4 +1,3 @@
-
 import React, { useState } from 'react';
 import { Meal, MealType } from '../types';
 import { XMarkIcon } from './icons/XMarkIcon';
@@ -28,16 +27,16 @@ const MealInputModal: React.FC<MealInputModalProps> = ({ onClose, onSubmit }) =>
 
   return (
     <div className="fixed inset-0 bg-black bg-opacity-60 flex items-center justify-center z-40 p-4">
-      <div className="bg-white rounded-xl shadow-2xl w-full max-w-lg transform transition-all">
-        <div className="flex justify-between items-center p-4 border-b">
-          <h2 className="text-xl font-bold text-slate-800">食事の記録</h2>
-          <button onClick={onClose} className="text-slate-400 hover:text-slate-600">
+      <div className="bg-white dark:bg-slate-800 rounded-xl shadow-2xl w-full max-w-lg transform transition-all">
+        <div className="flex justify-between items-center p-4 border-b dark:border-slate-700">
+          <h2 className="text-xl font-bold text-slate-800 dark:text-slate-100">食事の記録</h2>
+          <button onClick={onClose} className="text-slate-400 hover:text-slate-600 dark:hover:text-slate-300">
             <XMarkIcon className="h-6 w-6" />
           </button>
         </div>
         <form onSubmit={handleSubmit} className="p-6 space-y-6">
           <div>
-            <label className="block text-sm font-medium text-slate-700 mb-2">食事のタイミング</label>
+            <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">食事のタイミング</label>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
               {mealTypeOptions.map((option) => (
                 <button
@@ -47,7 +46,7 @@ const MealInputModal: React.FC<MealInputModalProps> = ({ onClose, onSubmit }) =>
                   className={`px-4 py-2 text-sm font-semibold rounded-lg border-2 transition-colors ${
                     mealType === option.value
                       ? 'bg-emerald-500 border-emerald-500 text-white'
-                      : 'bg-white border-slate-300 text-slate-700 hover:bg-emerald-50'
+                      : 'bg-white dark:bg-slate-700 border-slate-300 dark:border-slate-600 text-slate-700 dark:text-slate-200 hover:bg-emerald-50 dark:hover:bg-slate-600'
                   }`}
                 >
                   {option.label}
@@ -56,7 +55,7 @@ const MealInputModal: React.FC<MealInputModalProps> = ({ onClose, onSubmit }) =>
             </div>
           </div>
           <div>
-            <label htmlFor="meal-content" className="block text-sm font-medium text-slate-700 mb-2">
+            <label htmlFor="meal-content" className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">
               食事内容
             </label>
             <textarea
@@ -65,8 +64,9 @@ const MealInputModal: React.FC<MealInputModalProps> = ({ onClose, onSubmit }) =>
               value={content}
               onChange={(e) => setContent(e.target.value)}
               placeholder="例: 鶏むね肉の蒸し料理、玄米ごはん、野菜スープ"
-              className="w-full p-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition"
+              className="w-full p-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition bg-white text-slate-900 dark:bg-slate-900 dark:text-slate-100 dark:border-slate-600 placeholder:text-slate-400 dark:placeholder:text-slate-500"
               required
+              aria-required="true"
             />
           </div>
           <div className="flex justify-end pt-2">

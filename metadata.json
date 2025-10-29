@@ -1,5 +1,5 @@
 {
-  "name": "BileBalance: Post-Cholecystectomy Diet Support",
-  "description": "An application to help patients who have undergone gallbladder removal surgery manage their diet, prevent Post-Cholecystectomy Syndrome (PCS), and alleviate symptoms by providing personalized meal advice.",
+  "name": "胆嚢ケア: 胆嚢摘出後の食事サポート",
+  "description": "胆嚢摘出後の患者様が食事管理を行い、術後症候群（PCS）を防ぎ、症状を緩和するため、パーソナライズされた食事アドバイスを提供するアプリケーションです。",
   "requestFramePermissions": []
 }

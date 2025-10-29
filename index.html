@@ -1,10 +1,9 @@
-
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ja">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>BileBalance: Diet Support</title>
+    <title>胆嚢ケア：食事サポート</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -12,6 +11,16 @@
     <style>
       body {
         font-family: 'Noto Sans JP', sans-serif;
+      }
+      /* ダークモード対応 */
+      @media (prefers-color-scheme: dark) {
+        html {
+          color-scheme: dark;
+        }
+        body {
+          background-color: #0f172a; /* slate-900 */
+          color: #e2e8f0; /* slate-200 */
+        }
       }
     </style>
   <script type="importmap">
@@ -25,7 +34,7 @@
 }
 </script>
 </head>
-  <body class="bg-emerald-50 text-slate-800">
+  <body class="bg-emerald-50 text-slate-800 dark:bg-slate-900 dark:text-slate-200 transition-colors duration-300">
     <div id="root"></div>
     <script type="module" src="/index.tsx"></script>
   </body>
